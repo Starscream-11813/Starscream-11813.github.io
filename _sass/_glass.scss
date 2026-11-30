@@ -9,7 +9,8 @@
    Each use lives in its own numbered _glass-*.scss partial (1 the map's
    chip, 2 lenses over images, 3 the viewers' veil, 4 frosted menus, 5 the
    badge's sleeve, 6 the map's labels, 7 the floating nav, 8 the
-   masthead's puck, 9 the Chronicle). Their selectors start with html,
+   masthead's puck, 9 the Chronicle, 10 the theme toggle's casing and the
+   ripple of a theme switch). Their selectors start with html,
    which lifts them just above the rules they refine (the page's own
    styles included). These partials are plain CSS, with no Sass features.
    ========================================================================== */

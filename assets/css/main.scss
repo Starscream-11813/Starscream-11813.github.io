@@ -56,7 +56,7 @@
 @import "theme-toggle";
 @import "page-transitions";
 @import "responsive";
-// The glass material and its nine uses (see _glass.scss).
+// The glass material and its ten uses (see _glass.scss).
 @import "glass";
 @import "glass-chip";
 @import "glass-lenses";
@@ -67,5 +67,6 @@
 @import "glass-nav";
 @import "glass-masthead";
 @import "glass-chronicle";
+@import "glass-toggle";
 @import "print";
 @import "icon-fonts"; // last: its Academicons rules keep their old place after everything else

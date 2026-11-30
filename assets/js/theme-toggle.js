@@ -92,14 +92,35 @@
     }
   }
 
-  /* The new theme spreads over the page in a circle from the toggle, where the
-     browser can animate a view transition and the reader allows motion. */
+  /* The ripple that carries the new theme (_glass-toggle.scss): it joins the
+     page in the new theme, under its own view-transition name, so it is drawn
+     live above both snapshots. */
+  function makeWave(x, y) {
+    var wave = document.createElement('div');
+    wave.className = 'theme-wave';
+    wave.setAttribute('aria-hidden', 'true');
+    wave.style.setProperty('--wave-x', x + 'px');
+    wave.style.setProperty('--wave-y', y + 'px');
+    document.body.appendChild(wave);
+    return wave;
+  }
+
+  /* The new theme spreads over the page from the toggle like ripples from a
+     drop falling on water, where the browser can animate a view transition
+     and the reader allows motion: a circle of the new theme whose edge is the
+     leading ring. It goes out quickly and then slows, unhurried, over 2.2 s;
+     the toggle's own motion keeps its pace. */
   function toggleTheme(event) {
     var button = event.currentTarget;
     var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    var wave = null;
+    var waveAt = null;
     var change = function() {
       applyTheme(next, true);
       markSwitching(button);
+      if (waveAt) {
+        wave = makeWave(waveAt.x, waveAt.y);
+      }
     };
 
     if (!document.startViewTransition || prefersReducedMotion()) {
@@ -114,18 +135,36 @@
     var root = document.documentElement;
     var done = function() {
       root.classList.remove('is-theme-switching');
+      if (wave) {
+        wave.remove();
+      }
     };
 
     /* Marks this transition as a theme switch, not a page change, for the
        styles in _theme-toggle.scss. */
     root.classList.add('is-theme-switching');
+    waveAt = { x: x, y: y };
     var transition = document.startViewTransition(change);
 
     transition.ready.then(function() {
+      var duration = 2200;
+      var easing = 'cubic-bezier(0.3, 0.45, 0.25, 1)';
       root.animate(
         { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
-        { duration: 700, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
+        { duration: duration, easing: easing, pseudoElement: '::view-transition-new(root)' }
       );
+      if (wave) {
+        /* The rings spread apart as they travel, and fade as they near the
+           far edges. */
+        wave.animate(
+          { '--wave-r': ['0px', radius + 'px'], '--wave-l': ['14px', '46px'] },
+          { duration: duration, easing: easing, fill: 'forwards' }
+        );
+        wave.animate(
+          [{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0 }],
+          { duration: duration, fill: 'forwards' }
+        );
+      }
     }).catch(function() {});
     transition.finished.then(done, done);
   }
