@@ -311,6 +311,9 @@
     - label: "Repository"
       url: "https://github.com/Starscream-11813/awesome-AI4Math"
       kind: "github"
+    - label: "Website"
+      url: "https://awesome-ai4math.github.io/"
+      kind: "website"
 
 - title: "LLM Nonlinear Storytelling"
   subtitle: "Starscream-11813/LLM-nonlinear-storytelling"

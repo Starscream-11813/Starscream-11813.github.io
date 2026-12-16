@@ -8,6 +8,7 @@ date: 2026-06-07
 paperurl: 'https://arxiv.org/abs/2606.08728'
 pdfurl: 'https://arxiv.org/pdf/2606.08728'
 codedata: 'https://github.com/Starscream-11813/awesome-AI4Math'
+projectpage: 'https://awesome-ai4math.github.io/'
 doi: 'https://doi.org/10.48550/arXiv.2606.08728'
 citation: 'S. R. Raiyan, M. Kabir, H. Mahmud, M. K. Hasan and S. Ananiadou, "Artificial Intelligence for Mathematical Reasoning: An Integrated Survey of Language Models, Neuro-symbolic Systems, and Verified Discovery," arXiv preprint arXiv:2606.08728, 2026.'
 authors: '<b>Syed Rifat Raiyan</b>, Mohsinul Kabir, Hasan Mahmud, Md Kamrul Hasan, Sophia Ananiadou.'
