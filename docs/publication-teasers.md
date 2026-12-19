@@ -48,6 +48,14 @@ their figure-specific labels and qualification notes.
   thumbnail to show it whole. The heatmap panel is labeled as zero-shot
   macro-F1 on Phase 2; it must not be described as the competition teams'
   results.
+- AI for Mathematical Reasoning (the AI4Math survey): the taxonomy of
+  mathematical reasoning systems (Figure 5), the chronology of systems in
+  seven paradigm lanes (Figure 6), the verified-discovery pipeline with the
+  resolution of Erdős problem #728 (Figure 13), and reported performance with
+  the protocol behind every point (Figure 14), stacked in that order; all from
+  arXiv:2606.08728v5, whose redrawn, more detailed figures replace the ones in
+  the earlier hand-made teaser. Figure 14 plots results as their sources
+  report them; it must not be described as an evaluation run by the survey.
 
 `_data/publication_teasers.yml` records versioned PDF URLs, zero-based page
 indices, and crop rectangles in PDF points. To reproduce the PNGs, install
@@ -60,9 +68,9 @@ python scripts/thumbnails.py
 
 For existing downloads, pass `--source-dir` with a folder containing PDFs
 named `proclaim.pdf`, `marsgps.pdf`, `nonlinear_storytelling.pdf`,
-`sae_statsteer.pdf`, or `alikbachan.pdf`. Use `--paper proclaim`,
+`sae_statsteer.pdf`, `alikbachan.pdf`, or `ai4math.pdf`. Use `--paper proclaim`,
 `--paper marsgps`, `--paper nonlinear_storytelling`, `--paper sae_statsteer`,
-or `--paper alikbachan` to rebuild one image. Segoe UI is used for the small image
+`--paper alikbachan`, or `--paper ai4math` to rebuild one image. Segoe UI is used for the small image
 headings on Windows, with DejaVu Sans as the portable fallback. The original
 paper figures retain their own fonts.
 

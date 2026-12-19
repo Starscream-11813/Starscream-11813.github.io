@@ -111,3 +111,26 @@ alikbachan:
       crop: [69, 286.8, 289.7, 493.5]
       width: 0.6
       labels: figure
+
+ai4math:
+  pdf: https://arxiv.org/pdf/2606.08728v5
+  image: ai4math_teaser.png
+  show_header: false
+  source: arXiv:2606.08728v5 · Figures 5, 6, 13, and 14
+  panels:
+    - label: A taxonomy of mathematical reasoning systems
+      figure: Figure 5
+      page: 8
+      crop: [54, 79.5, 541, 646]
+    - label: Chronology of AI systems for mathematical reasoning
+      figure: Figure 6
+      page: 9
+      crop: [55, 52.5, 539, 256.5]
+    - label: The verified-discovery pipeline
+      figure: Figure 13
+      page: 27
+      crop: [52, 50.5, 544, 148]
+    - label: Reported performance with the protocol behind every point
+      figure: Figure 14
+      page: 33
+      crop: [55, 54, 539, 216.5]
