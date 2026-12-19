@@ -205,11 +205,13 @@
   opacity: 0.7;
   transition: opacity 240ms ease;
   &.is-active { opacity: 1; }
-  // Detailed traces need stronger midtones than the pale decorative fills.
-  &[data-brain-region="reasoning"] { color: #5445b5; }
-  &[data-brain-region="creativity"] { color: #7a4dff; }
-  &[data-brain-region="social"] { color: #b95acc; }
-  &[data-brain-region="agentic"] { color: #359ac9; }
+  // Detailed traces need stronger midtones than the pale decorative fills:
+  // deeper shades of the areas' pastels (periwinkle, lavender, pink, peach, aqua).
+  &[data-brain-region="reasoning"] { color: #5d95e5; }
+  &[data-brain-region="interpretability"] { color: #9867e4; }
+  &[data-brain-region="social"] { color: #e8708f; }
+  &[data-brain-region="creativity"] { color: #ec8f63; }
+  &[data-brain-region="agentic"] { color: #26bbc9; }
 }
 
 // A paper-colored casing lifts the traces cleanly over the folds.
@@ -467,29 +469,36 @@
   &.is-connected .research-map__node-dot { border-color: var(--map-shared); }
   // Keep pale decorative accents separate from readable small-type colors.
   // Opaque pastel surfaces prevent the cortex underneath from muddying hues.
-  &[data-map-control="creativity"] {
-    --node-accent: #7a4dff;
-    --node-ink: #4d3678;
-    --node-border: #cbb5ef;
-    --node-soft: linear-gradient(135deg, #efe6ff, #f8f2ff);
-  }
-  &[data-map-control="social"] {
-    --node-accent: #ec8dff;
-    --node-ink: #654274;
-    --node-border: #dbb9e6;
-    --node-soft: linear-gradient(135deg, #f9e8fc, #f2ecff);
+  // Each area wears its pastel (the brain's palette) in a deeper shade.
+  &[data-map-control="reasoning"] {
+    --node-accent: #74a4ea;
+    --node-ink: #2b3f66;
+    --node-border: #acc6ec;
+    --node-soft: linear-gradient(135deg, #e8f0fc, #f4f8fe);
   }
   &[data-map-control="interpretability"] {
-    --node-accent: #6e65ce;
-    --node-ink: #464065;
-    --node-border: #bdbde6;
-    --node-soft: linear-gradient(135deg, #e8e8fa, #f2f0fc);
+    --node-accent: #a785ec;
+    --node-ink: #3f2c66;
+    --node-border: #c5acec;
+    --node-soft: linear-gradient(135deg, #f0e8fc, #f7f4fe);
+  }
+  &[data-map-control="social"] {
+    --node-accent: #ef86a0;
+    --node-ink: #66303f;
+    --node-border: #f0b5c3;
+    --node-soft: linear-gradient(135deg, #fde9ee, #fef4f6);
+  }
+  &[data-map-control="creativity"] {
+    --node-accent: #f39f76;
+    --node-ink: #6a3f2d;
+    --node-border: #f4c4ad;
+    --node-soft: linear-gradient(135deg, #fdeee7, #fff7f2);
   }
   &[data-map-control="agentic"] {
-    --node-accent: #74d2fa;
-    --node-ink: #37325f;
-    --node-border: #8fcce5;
-    --node-soft: linear-gradient(135deg, #e5f6fd, #eeebfc);
+    --node-accent: #3cc3cf;
+    --node-ink: #24515a;
+    --node-border: #ace6ec;
+    --node-soft: linear-gradient(135deg, #e8fbfc, #f4fdfe);
   }
 }
 
@@ -519,6 +528,12 @@
 }
 
 .research-map__hint--touch { display: none; }
+
+// A one-line caveat under the hint and legend: the map is a metaphor.
+.research-map__note {
+  flex-basis: 100%;
+  font-style: italic;
+}
 
 .research-map__legend {
   display: flex;
@@ -553,9 +568,24 @@
   > summary { padding: 0.5em 0; cursor: pointer; }
 
   .research-map__panel-title {
-    margin: 0 0 0.25em;
+    margin: 0;
     font-size: 1em;
     font-weight: 600;
+  }
+
+  // The area's title, and the brain region its hub points to.
+  .research-map__panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.6em;
+    margin: 0 0 0.25em;
+  }
+
+  .research-map__region {
+    color: var(--theme-muted, #797282);
+    font-size: 0.76em;
+    font-style: italic;
   }
 
   .research-map__summary {
@@ -682,10 +712,11 @@ html[data-theme="dark"] .research-map {
     color: #b9baf7;
     opacity: 0.8;
     &.is-active { opacity: 1; }
-    &[data-brain-region="reasoning"] { color: #c3bfff; }
-    &[data-brain-region="creativity"] { color: #ccb2ff; }
-    &[data-brain-region="social"] { color: #f2a6ff; }
-    &[data-brain-region="agentic"] { color: #8fdcfb; }
+    &[data-brain-region="reasoning"] { color: #a3c4f3; }
+    &[data-brain-region="interpretability"] { color: #cfbaf0; }
+    &[data-brain-region="social"] { color: #ffcfd2; }
+    &[data-brain-region="creativity"] { color: #fde4cf; }
+    &[data-brain-region="agentic"] { color: #8eecf5; }
   }
 
   .research-brain__casing { opacity: 0.7; }
@@ -697,29 +728,35 @@ html[data-theme="dark"] .research-map {
   .research-map__aura span:nth-child(4),
   .research-map__aura span:nth-child(5) { opacity: 0.42; }
 
-  .research-map__node[data-map-control="creativity"] {
-    --node-accent: #b898ff;
-    --node-ink: #e8dcff;
-    --node-border: #8d6dbb;
-    --node-soft: linear-gradient(135deg, #3b2d59, #302846);
-  }
-  .research-map__node[data-map-control="social"] {
-    --node-accent: #ec8dff;
-    --node-ink: #f1d7f7;
-    --node-border: #a370aa;
-    --node-soft: linear-gradient(135deg, #422d4a, #332c4d);
+  .research-map__node[data-map-control="reasoning"] {
+    --node-accent: #a3c4f3;
+    --node-ink: #dfebfb;
+    --node-border: #5d7eac;
+    --node-soft: linear-gradient(135deg, #283752, #262b46);
   }
   .research-map__node[data-map-control="interpretability"] {
-    --node-accent: #a7a8f0;
-    --node-ink: #e0dff4;
-    --node-border: #7d7aa3;
-    --node-soft: linear-gradient(135deg, #34334f, #2b2b46);
+    --node-accent: #cfbaf0;
+    --node-ink: #eadffb;
+    --node-border: #7c5dac;
+    --node-soft: linear-gradient(135deg, #352a52, #2b2846);
+  }
+  .research-map__node[data-map-control="social"] {
+    --node-accent: #ffcfd2;
+    --node-ink: #fbdfe1;
+    --node-border: #ac5d62;
+    --node-soft: linear-gradient(135deg, #47293a, #322841);
+  }
+  .research-map__node[data-map-control="creativity"] {
+    --node-accent: #fde4cf;
+    --node-ink: #fbecdf;
+    --node-border: #ac815d;
+    --node-soft: linear-gradient(135deg, #46332e, #322941);
   }
   .research-map__node[data-map-control="agentic"] {
-    --node-accent: #74d2fa;
-    --node-ink: #dff5ff;
-    --node-border: #639bb5;
-    --node-soft: linear-gradient(135deg, #253f50, #2d2d49);
+    --node-accent: #8eecf5;
+    --node-ink: #dff9fb;
+    --node-border: #5da5ac;
+    --node-soft: linear-gradient(135deg, #22404c, #262c46);
   }
 }
 

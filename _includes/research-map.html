@@ -31,13 +31,17 @@
   <div class="research-map__guide">
     <span class="research-map__hint research-map__hint--pointer">Hover to explore; click to keep a view<span class="research-map__hint-3d">; drag to turn the brain</span>.</span><span class="research-map__hint research-map__hint--touch">Tap a region to explore<span class="research-map__hint-3d">; swipe to turn the brain</span>.</span>
     <span class="research-map__legend"><span><i aria-hidden="true"></i>Shared paper</span><span><i class="research-map__legend-dash" aria-hidden="true"></i>Conceptual link</span></span>
+    {% if research_map.note %}<span class="research-map__note">{{ research_map.note }}</span>{% endif %}
   </div>
   <div class="research-map__details">
     {% for area in research_map.areas %}
     <details class="research-map__panel" data-map-panel="{{ area.key }}" id="{{ map_id }}-{{ area.key }}"{% if forloop.first %} open{% endif %}>
       <summary>{{ area.label }}</summary>
       <div class="research-map__panel-content" role="region" tabindex="-1" aria-labelledby="{{ map_id }}-{{ area.key }}-heading">
-        <h4 class="research-map__panel-title" id="{{ map_id }}-{{ area.key }}-heading">{{ area.label }}</h4>
+        <div class="research-map__panel-head">
+          <h4 class="research-map__panel-title" id="{{ map_id }}-{{ area.key }}-heading">{{ area.label }}</h4>
+          {% if area.region %}<span class="research-map__region">{{ area.region }}</span>{% endif %}
+        </div>
         <p class="research-map__summary">{{ area.summary }}</p>
         <div class="research-map__papers">
           {% assign map_seen = '|' %}

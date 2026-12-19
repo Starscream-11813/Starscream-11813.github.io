@@ -32,17 +32,28 @@ without JavaScript, each topic link opens its first publication page instead.
 
 ## Interactive research map
 
-The About-page map is configured in `_data/research_map.yml`. It presents
-research interests using a brain-inspired drawing, not anatomical claims about
-where reasoning or creativity occurs.
+The About-page map is configured in `_data/research_map.yml`. Each area points
+to a region of the human brain often linked to the same ability: Reasoning to
+the left dorsolateral prefrontal cortex, Interpretability (a model examining its
+own computations, as people judge their own thinking) to the right frontal
+pole, Social behavior to the right temporoparietal junction, Creativity to the
+precuneus and posterior cingulate on the midline (the default network), and
+Agentic systems (tool use and planning) to the left inferior parietal lobule.
+These are well-known associations, not the only regions involved; the map stays
+a metaphor, not a claim about where a model computes, and its `note` line under
+the legend says so. The left-brain/right-brain story is a myth, so creativity
+no longer sits in the right hemisphere.
 
-Each item in `areas` has a stable `key`, visible `label`, short `summary`, and
-`topics` list referencing keys in `_data/research_topics.yml`. Add papers to the
+Each item in `areas` has a stable `key`, visible `label`, the brain `region` its
+hub points to (shown beside the area's title in its panel), a short `summary`,
+and a `topics` list referencing keys in `_data/research_topics.yml`. Add papers to the
 topic data as above; both the inline menus and map use those entries. A paper
 listed in multiple topics within one area appears only once in its paper list.
 The `x` and `y` values place an area's label as percentages of the drawing,
 and `align` says which edge of the label sits there (`end` for labels left of
-the brain, `start` for those on the right). `hub` is the area's point on the
+the brain, `start` for those on the right, none for Creativity's, centered
+below). Areas run clockwise from the top left, which is also their keyboard
+order. `hub` is the area's point on the
 brain, in the drawing's 640 x 400 units: paper links meet there, the label's
 callout line ends there, and on phones the label itself sits there.
 
@@ -79,10 +90,13 @@ beside it. At its center a chip straddles the midline, standing in for the
 corpus callosum that joins the hemispheres. Its label reads "HUMAN × MACHINE"
 over "COGNITION" in natural letter spacing; each line, and the hairlines flanking
 the caption, are centered on the midline by their measured ink, so the × sits a
-little left of center because MACHINE is the longer word. A cooler, more restrained left hemisphere and soft, edgeless color
-fields on the right suggest the analytic/creative metaphor without treating it
-as literal brain anatomy. Indigo, cyan, violet, lavender, and occasional magenta
-accents stay within the site's palette. Gradients and layer styling are
+little left of center because MACHINE is the longer word. A cooler left
+hemisphere and soft, edgeless color fields on the right vary the two halves.
+The areas wear a pastel palette (periwinkle for Reasoning, lavender for
+Interpretability, rose for Social behavior, apricot for Creativity, and aqua for
+Agentic systems): the pastels at night (a touch more saturated on the 3D brain,
+so the five stay apart) and deeper shades of the same hues by day, in the
+labels, the traces, and the 3D brain alike. Gradients and layer styling are
 controlled in `_sass/_research-map.scss`; light and dark palettes follow the
 site's theme. `assets/js/research-map.js` manages previews and selections. The
 component needs no external JavaScript library and honors reduced-motion
@@ -114,7 +128,7 @@ brighten and its pads glow when it is explored.
 Each lobe area's label sits at a corner of the drawing and reaches its hub
 through a thin callout: a short horizontal shoulder, then a straight run into
 the brain, drawn over the board with a paper-colored casing so it never reads as
-one more trace. Social behavior owns the bus along the midline, which passes
+one more trace. Creativity owns the bus along the midline, which passes
 through the chip, a hub in the gap between the hemispheres, and the short trace
 down to its label. On phones the drawing zooms into the brain, labels sit on
 their hubs, and the callouts are hidden.
@@ -125,10 +139,30 @@ Edit the layout in the script and run `python scripts/research-circuits.py`
 from the repository root rather than editing the generated path data; it needs
 numpy, scipy, and matplotlib, and warns if any two traces come too close. If you
 resize the chip in `_includes/research-brain.html`, update its pin positions in
-the script to match. Creativity and Agentic mirror Reasoning and
-Interpretability. If you move an area's `hub` in `_data/research_map.yml`, move
-its keep-out box in the script's `main()` to match, and keep Social behavior's
-hub in step with `SOCIAL_HUB`.
+the script to match. Interpretability and Social behavior mirror Reasoning and
+Agentic systems. If you move an area's `hub` in `_data/research_map.yml`, move
+its keep-out box in the script's `main()` to match, and keep Creativity's hub
+in step with `CREATIVITY_HUB`.
+
+### 3D brain
+
+Where WebGL runs, `assets/js/research-cortex.js` replaces the drawing with a 3D
+brain seen from above (`three_d` in `_data/research_map.yml` turns it off). It
+is a procedural point cloud with a circuit board over its folds; bits stream
+along the traces, the brain floats a few degrees, and a drag turns it before it
+springs back overhead. Its five hubs (`HUBS`, near the end of the file) sit on
+the regions above, picked on the model's surface for an upward-facing gyral
+crown near each target; Creativity's floats over the fissure at the medial
+margin's height. A board trace takes the color of the area whose hub is
+nearest its midpoint (within about 0.42 units), and each lateral hub sends a
+three-lane bus to the chip; traces that would touch a bus or crowd a hub are
+left out; `scripts/research-cortex-hubs.py` does both, so after moving a hub
+there, run it with `--write`. The palettes (`THEMES`) and how far each area's
+color spreads (`RADII`) sit near the top of the JavaScript. The map takes its
+3D layout as soon as the page loads and the brain fades in with its first
+frame; on phones the labels meanwhile wait where their hubs will be, at places
+listed in `_sass/_research-cortex.scss`, so update those if a hub or the
+camera moves. The 2D drawing stays for printing and for browsers without WebGL.
 
 ### Motion
 

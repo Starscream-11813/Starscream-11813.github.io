@@ -129,7 +129,7 @@ regions:
         junction: [274, 46.5]
         pad: ring
         end: [252, 36.5]
-  - key: creativity
+  - key: interpretability
     traces:
       - d: "M368 144L368 134L374 128L434.1 128"
         kind: bus
@@ -257,116 +257,7 @@ regions:
         junction: [366, 46.5]
         pad: ring
         end: [388, 36.5]
-  - key: interpretability
-    traces:
-      - d: "M272 200L272 212L266 218L194.6 218"
-        kind: bus
-        pad: ring
-        end: [194.6, 218]
-      - d: "M280 200L280 220L274 226L198 226"
-        kind: bus
-        bend_via: [280, 220]
-        pad: ring
-        end: [198, 226]
-      - d: "M288 200L288 228L282 234L201.6 234"
-        kind: bus
-        part: [248.4, 234, 180]
-        pad: ring
-        end: [201.6, 234]
-      - d: "M296 200L296 236L290 242L202.9 242"
-        kind: bus
-        bend_via: [296, 236]
-        pad: ring
-        end: [202.9, 242]
-      - d: "M304 200L304 244L298 250L204.8 250"
-        kind: bus
-        pad: ring
-        end: [204.8, 250]
-      - d: "M312 200L312 252L306 258L208.3 258"
-        kind: bus
-        bend_via: [312, 252]
-        pad: ring
-        end: [208.3, 258]
-      - d: "M248 172L222 172L222 168L218 168L218 176L214 176L214 168L210 168L210 176L206 176L206 168L202 168L202 176L198 176L198 172L194 172"
-        kind: bus
-        pad: ring
-        end: [194, 172]
-      - d: "M248 184L237.2 184L229.2 192L196.4 192"
-        kind: bus
-        part: [221.1, 192, 180]
-        pad: ring
-        end: [196.4, 192]
-      - d: "M248 178L234.8 178L226.8 186L194.9 186"
-        kind: bus
-        part: [220.3, 186, 180]
-        pad: ring
-        end: [194.9, 186]
-      - d: "M311 282L287.5 282L275 294.5L275 322.9"
-        kind: trace
-        via: [311, 282]
-        pad: ring
-        end: [275, 322.9]
-      - d: "M311 276L285 276L269 292L269 321.1"
-        kind: trace
-        via: [311, 276]
-        pad: ring
-        end: [269, 321.1]
-      - d: "M311 270L282.5 270L263 289.5L263 318.2"
-        kind: trace
-        via: [311, 270]
-        pad: ring
-        end: [263, 318.2]
-      - d: "M250 258L250 270L242 278L242 306.7"
-        kind: trace
-        junction: [250, 258]
-        pad: dot
-        end: [242, 306.7]
-      - d: "M206.5 192L221.5 207L221.5 214"
-        kind: trace
-        junction: [206.5, 192]
-        pad: ring
-        end: [221.5, 214]
-      - d: "M280 210.5L268 222.5"
-        kind: trace
-        junction: [280, 210.5]
-        pad: dot
-        end: [268, 222.5]
-      - d: "M242 297L225.5 280.5L225.5 270.5"
-        kind: trace
-        junction: [242, 297]
-        pad: ring
-        end: [225.5, 270.5]
-      - d: "M270.5 282L249.5 282L246 285.5L246 307.5"
-        kind: trace
-        junction: [270.5, 282]
-        pad: dot
-        end: [246, 307.5]
-      - d: "M207.5 192L207.5 214"
-        kind: trace
-        junction: [207.5, 192]
-        pad: dot
-        end: [207.5, 214]
-      - d: "M275 307.5L288.5 321"
-        kind: trace
-        junction: [275, 307.5]
-        pad: dot
-        end: [288.5, 321]
-      - d: "M232.5 218L232.5 208L224.5 200"
-        kind: trace
-        junction: [232.5, 218]
-        pad: ring
-        end: [224.5, 200]
-      - d: "M263 300L256 307L250 307"
-        kind: trace
-        junction: [263, 300]
-        pad: ring
-        end: [250, 307]
-      - d: "M275 277.5L263 265.5L254 265.5"
-        kind: trace
-        junction: [275, 277.5]
-        pad: ring
-        end: [254, 265.5]
-  - key: agentic
+  - key: social
     traces:
       - d: "M368 200L368 212L374 218L445.4 218"
         kind: bus
@@ -475,7 +366,7 @@ regions:
         junction: [365, 277.5]
         pad: ring
         end: [386, 265.5]
-  - key: social
+  - key: creativity
     traces:
       - d: "M320 144L320 22"
         kind: bus
@@ -493,3 +384,112 @@ regions:
         end: [338, 318]
       - d: "M320 300L320 352"
         kind: leader
+  - key: agentic
+    traces:
+      - d: "M272 200L272 212L266 218L194.6 218"
+        kind: bus
+        pad: ring
+        end: [194.6, 218]
+      - d: "M280 200L280 220L274 226L198 226"
+        kind: bus
+        bend_via: [280, 220]
+        pad: ring
+        end: [198, 226]
+      - d: "M288 200L288 228L282 234L201.6 234"
+        kind: bus
+        part: [248.4, 234, 180]
+        pad: ring
+        end: [201.6, 234]
+      - d: "M296 200L296 236L290 242L202.9 242"
+        kind: bus
+        bend_via: [296, 236]
+        pad: ring
+        end: [202.9, 242]
+      - d: "M304 200L304 244L298 250L204.8 250"
+        kind: bus
+        pad: ring
+        end: [204.8, 250]
+      - d: "M312 200L312 252L306 258L208.3 258"
+        kind: bus
+        bend_via: [312, 252]
+        pad: ring
+        end: [208.3, 258]
+      - d: "M248 172L222 172L222 168L218 168L218 176L214 176L214 168L210 168L210 176L206 176L206 168L202 168L202 176L198 176L198 172L194 172"
+        kind: bus
+        pad: ring
+        end: [194, 172]
+      - d: "M248 184L237.2 184L229.2 192L196.4 192"
+        kind: bus
+        part: [221.1, 192, 180]
+        pad: ring
+        end: [196.4, 192]
+      - d: "M248 178L234.8 178L226.8 186L194.9 186"
+        kind: bus
+        part: [220.3, 186, 180]
+        pad: ring
+        end: [194.9, 186]
+      - d: "M311 282L287.5 282L275 294.5L275 322.9"
+        kind: trace
+        via: [311, 282]
+        pad: ring
+        end: [275, 322.9]
+      - d: "M311 276L285 276L269 292L269 321.1"
+        kind: trace
+        via: [311, 276]
+        pad: ring
+        end: [269, 321.1]
+      - d: "M311 270L282.5 270L263 289.5L263 318.2"
+        kind: trace
+        via: [311, 270]
+        pad: ring
+        end: [263, 318.2]
+      - d: "M250 258L250 270L242 278L242 306.7"
+        kind: trace
+        junction: [250, 258]
+        pad: dot
+        end: [242, 306.7]
+      - d: "M206.5 192L221.5 207L221.5 214"
+        kind: trace
+        junction: [206.5, 192]
+        pad: ring
+        end: [221.5, 214]
+      - d: "M280 210.5L268 222.5"
+        kind: trace
+        junction: [280, 210.5]
+        pad: dot
+        end: [268, 222.5]
+      - d: "M242 297L225.5 280.5L225.5 270.5"
+        kind: trace
+        junction: [242, 297]
+        pad: ring
+        end: [225.5, 270.5]
+      - d: "M270.5 282L249.5 282L246 285.5L246 307.5"
+        kind: trace
+        junction: [270.5, 282]
+        pad: dot
+        end: [246, 307.5]
+      - d: "M207.5 192L207.5 214"
+        kind: trace
+        junction: [207.5, 192]
+        pad: dot
+        end: [207.5, 214]
+      - d: "M275 307.5L288.5 321"
+        kind: trace
+        junction: [275, 307.5]
+        pad: dot
+        end: [288.5, 321]
+      - d: "M232.5 218L232.5 208L224.5 200"
+        kind: trace
+        junction: [232.5, 218]
+        pad: ring
+        end: [224.5, 200]
+      - d: "M263 300L256 307L250 307"
+        kind: trace
+        junction: [263, 300]
+        pad: ring
+        end: [250, 307]
+      - d: "M275 277.5L263 265.5L254 265.5"
+        kind: trace
+        junction: [275, 277.5]
+        pad: ring
+        end: [254, 265.5]

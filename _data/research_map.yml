@@ -1,23 +1,28 @@
-# The About-page research map is conceptual, not an anatomical account of the brain.
-# Topic keys below reuse research_topics.yml; paper metadata stays in _publications/.
+# The About-page research map is a metaphor: each area points to a region of the
+# human brain often linked to the same ability (region, below), not to where a
+# model computes it. Topic keys reuse research_topics.yml; paper metadata stays
+# in _publications/.
 # x and y place an area's label as percentages of the drawing; align says which
 # edge of the label sits at that point (end: right edge, start: left edge).
-# hub is the area's point on the brain, in the drawing's 640 x 400 units: paper
+# hub is the area's point on the 2D brain, in the drawing's 640 x 400 units: paper
 # links meet there, the label's callout line ends there, and on phones the label
-# sits there instead.
+# sits there instead. The 3D brain places its hubs on the regions themselves.
+# Areas run clockwise from the top left, which is also their keyboard order.
 
 heading: Explore my research
 intro: A conceptual map of the questions and methods that connect my work on human and machine cognition.
+note: Each area points to a brain region often linked to that ability in people; the map is a metaphor.
 
 # Where WebGL runs, the map is drawn as a 3D brain that readers can turn
-# (assets/js/research-cortex.js). Its hubs are placed for the five area keys
-# below (reasoning, creativity, social, interpretability, agentic), so a new
-# key needs a hub there too. Set to false to keep the 2D drawing everywhere.
+# (assets/js/research-cortex.js). Its hubs sit on the regions of the five area
+# keys below (reasoning, interpretability, social, creativity, agentic), so a
+# new key needs a hub there too. Set to false to keep the 2D drawing everywhere.
 three_d: true
 
 areas:
   - key: reasoning
     label: Reasoning
+    region: Left dorsolateral prefrontal cortex
     summary: I study how reliably language models solve mathematical and scientific problems across languages, contexts, and inference strategies.
     topics:
       - mathematical
@@ -27,44 +32,49 @@ areas:
     align: end
     hub: [236, 88]
 
-  - key: creativity
-    label: Creativity
-    summary: I study how language models tell stories out of chronological order, and how narrative structure and story graphs affect coherence and reading experience.
+  - key: interpretability
+    label: Interpretability
+    region: Right frontal pole
+    summary: I investigate the internal features and token contributions that help explain and steer model behavior.
     topics:
-      - narrative
+      - interpretability
     x: 75
     y: 9
     align: start
     hub: [404, 88]
+
   - key: social
     label: Social behavior
+    region: Right temporoparietal junction
     summary: I examine how context, language, and alignment shape political behavior and moral decisions, with attention to bias and fairness.
     topics:
       - political
       - moral
-    x: 50
-    y: 93.5
-    hub: [320, 300]
-
-  - key: interpretability
-    label: Interpretability
-    summary: I investigate the internal features and token contributions that help explain and steer model behavior.
-    topics:
-      - interpretability
-    x: 25
-    y: 79
-    align: end
-    hub: [236, 258]
-
-  - key: agentic
-    label: Agentic systems
-    summary: I explore how coordinated language-model agents combine reasoning, retrieval, and verification to tackle complex tasks.
-    topics:
-      - agentic
     x: 75
     y: 79
     align: start
     hub: [404, 258]
+
+  - key: creativity
+    label: Creativity
+    region: Precuneus and posterior cingulate
+    summary: I study how language models tell stories out of chronological order, and how narrative structure and story graphs affect coherence and reading experience.
+    topics:
+      - narrative
+    x: 50
+    y: 93.5
+    hub: [320, 300]
+
+  - key: agentic
+    label: Agentic systems
+    region: Left inferior parietal lobule
+    summary: I explore how coordinated language-model agents combine reasoning, retrieval, and verification to tackle complex tasks.
+    topics:
+      - agentic
+    x: 25
+    y: 79
+    align: end
+    hub: [236, 258]
 
 # Shared relationships are supported by a paper that appears in both areas.
 # Conceptual relationships indicate interests that inform one another; they do

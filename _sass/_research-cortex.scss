@@ -111,9 +111,10 @@
   .is-cortex-pending .cortex-canvas,
   .is-cortex-pending .cortex-chip { opacity: 0; }
 
-  /* Labels beside the brain; Social behavior sits below it. */
+  /* Labels beside the brain, at their heights in research_map.yml (y); the
+     centered one (align center) sits below it. */
   .is-3d .research-map__node[data-align] {
-    top: 9%;
+    top: var(--map-y);
     left: auto;
     font-size: clamp(12px, 2.2cqw, 15px);
     transform: translateY(-50%);
@@ -121,19 +122,11 @@
 
   .is-3d .research-map__node[data-align="end"] { left: 0; flex-direction: row-reverse; }
   .is-3d .research-map__node[data-align="start"] { right: 0; }
-
-  .is-3d .research-map__node[data-map-control="interpretability"],
-  .is-3d .research-map__node[data-map-control="agentic"] { top: 78%; }
-
-  .is-3d .research-map__node[data-map-control="social"] {
-    top: 93.5%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-  }
+  .is-3d .research-map__node[data-align="center"] { left: 50%; transform: translate(-50%, -50%); }
 
   @container (min-width: 520px) {
-    /* Seen from above, the posterior hub reaches the foot of the drawing. */
-    .is-3d .research-map__node[data-map-control="social"] { top: 100%; }
+    /* Seen from above, the brain reaches the foot of the drawing. */
+    .is-3d .research-map__node[data-align="center"] { top: 100%; }
   }
 
   @container (min-width: 520px) {
@@ -146,8 +139,9 @@
 
   /* Narrow maps set each label on its hub. The script pins it there and keeps
      it on the hub as the brain moves (is-pinned); until the script loads,
-     each label waits where its hub will be in the overhead view. These
-     places follow CAMERA and HUBS in research-cortex.js. */
+     each label waits where its hub will be in the overhead view, kept inside
+     the drawing as the script keeps it (half a 12 px label's width or height,
+     plus 2 px). These places follow CAMERA and HUBS in research-cortex.js. */
   @container (max-width: 520px) {
     .is-3d .cortex-stage { aspect-ratio: 1.02; }
 
@@ -161,11 +155,11 @@
       transform: translate(-50%, -50%);
     }
 
-    .is-cortex-pending .research-map__node[data-map-control="reasoning"] { top: 27.42%; left: 31.85%; }
-    .is-cortex-pending .research-map__node[data-map-control="creativity"] { top: 29.08%; left: 68.87%; }
-    .is-cortex-pending .research-map__node[data-map-control="social"] { top: 93.57%; left: 50%; }
-    .is-cortex-pending .research-map__node[data-map-control="interpretability"] { top: 73.9%; left: 27.53%; }
-    .is-cortex-pending .research-map__node[data-map-control="agentic"] { top: 73.9%; left: 72.47%; }
+    .is-cortex-pending .research-map__node[data-map-control="reasoning"] { top: 22.89%; left: 26.12%; }
+    .is-cortex-pending .research-map__node[data-map-control="interpretability"] { top: clamp(18px, 4.51%, 100%); left: 57.67%; }
+    .is-cortex-pending .research-map__node[data-map-control="social"] { top: 72.19%; left: clamp(0%, 82.44%, calc(100% - 52.5px)); }
+    .is-cortex-pending .research-map__node[data-map-control="creativity"] { top: 77.37%; left: 50%; }
+    .is-cortex-pending .research-map__node[data-map-control="agentic"] { top: 58.44%; left: clamp(55px, 13.51%, 100%); }
   }
 
   .is-3d .research-map__node.is-pinned[data-map-control] {

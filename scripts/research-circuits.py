@@ -17,8 +17,8 @@ compass moves such as [('W', 30), ('SW', 10)]; a diagonal move's number is its
 horizontal (and vertical) distance, None means "continue until just inside the
 outline", and ('ZIG', count) inserts a serpentine. After the designed traces, a
 fill pass grows FILL_TRACES short traces into the remaining gaps (change
-FILL_SEED for another arrangement). Creativity and Agentic mirror Reasoning and
-Interpretability across the midline. The script reports any two traces that come
+FILL_SEED for another arrangement). Interpretability and Social behavior mirror
+Reasoning and Agentic systems across the midline. The script reports any two traces that come
 too close, since traces on one layer must never touch. Like research-cortex.py,
 it needs numpy, scipy, and matplotlib.
 """
@@ -76,8 +76,8 @@ def staircase(pins, edge_y, vertical, first_y, step, leader_last=False, parts=()
 
 
 # Left hemisphere; the right mirrors it. Reasoning sits above the chip and
-# Interpretability below. A trace given leader=True would run out of the brain
-# to x = LABEL_EDGE; only Social behavior's label hangs from a trace.
+# Agentic systems below. A trace given leader=True would run out of the brain
+# to x = LABEL_EDGE; only Creativity's label hangs from a trace.
 LAYOUT = {
     'reasoning': [
         *staircase(TOP_PINS[:6], CHIP_TOP, 'N', 88, 8, parts=(None, None, 0.62)),
@@ -86,7 +86,7 @@ LAYOUT = {
         *lanes((MIDLINE, 50), [('W', 8), ('NW', 6), ('N', None)], 2),
         dict(trace((252, 88), [('N', 12), ('NW', 10), ('N', None)], pad='dot'), branch=True),
     ],
-    'interpretability': [
+    'agentic': [
         *staircase(TOP_PINS[:6], CHIP_BOTTOM, 'S', 258, 8, parts=(None, None, 0.6)),
         trace((CHIP_LEFT, 172), [('W', 26), ('ZIG', 5), ('W', None)], kind='bus'),
         *lanes((CHIP_LEFT, 181), [('W', 12), ('SW', 8), ('W', None)], 2, kind='bus', part=0.55),
@@ -94,9 +94,9 @@ LAYOUT = {
         dict(trace((250, 258), [('S', 12), ('SW', 8), ('S', None)], pad='dot'), branch=True),
     ],
 }
-MIRROR_KEYS = {'reasoning': 'creativity', 'interpretability': 'agentic'}
-SOCIAL_HUB = (320.0, 300.0)   # Keep in step with Social behavior's hub in research_map.yml.
-SOCIAL_LEADER_END = 352.0
+MIRROR_KEYS = {'reasoning': 'interpretability', 'agentic': 'social'}
+CREATIVITY_HUB = (320.0, 300.0)   # Keep in step with Creativity's hub in research_map.yml.
+CREATIVITY_LEADER_END = 352.0
 
 
 def read_outlines():
@@ -253,14 +253,14 @@ def mirrored(spec):
     return out
 
 
-def social_traces():
-    hub_x, hub_y = SOCIAL_HUB
+def creativity_traces():
+    hub_x, hub_y = CREATIVITY_HUB
     return [
         dict(kind='bus', points=[(320.0, CHIP_TOP), (320.0, 22.0)], pad='ring'),
-        dict(kind='bus', points=[(320.0, CHIP_BOTTOM), SOCIAL_HUB]),
-        dict(kind='trace', points=[SOCIAL_HUB, (hub_x - 10, hub_y), (hub_x - 18, hub_y + 8), (hub_x - 18, hub_y + 18)], pad='ring'),
-        dict(kind='trace', points=[SOCIAL_HUB, (hub_x + 10, hub_y), (hub_x + 18, hub_y + 8), (hub_x + 18, hub_y + 18)], pad='ring'),
-        dict(kind='leader', points=[SOCIAL_HUB, (hub_x, SOCIAL_LEADER_END)]),
+        dict(kind='bus', points=[(320.0, CHIP_BOTTOM), CREATIVITY_HUB]),
+        dict(kind='trace', points=[CREATIVITY_HUB, (hub_x - 10, hub_y), (hub_x - 18, hub_y + 8), (hub_x - 18, hub_y + 18)], pad='ring'),
+        dict(kind='trace', points=[CREATIVITY_HUB, (hub_x + 10, hub_y), (hub_x + 18, hub_y + 8), (hub_x + 18, hub_y + 18)], pad='ring'),
+        dict(kind='leader', points=[CREATIVITY_HUB, (hub_x, CREATIVITY_LEADER_END)]),
     ]
 
 
@@ -400,25 +400,25 @@ def point(p):
 def main():
     outlines = read_outlines()
     left = {key: [build(s, outlines['left'], LABEL_EDGE) for s in specs] for key, specs in LAYOUT.items()}
-    social = social_traces()
-    # The chip, the area hubs, and the gap around Social behavior stay clear.
+    creativity = creativity_traces()
+    # The chip, the area hubs, and the gap around Creativity stay clear.
     keep_out = [(244, 140, 320, 204), (227, 79, 245, 97), (227, 249, 245, 267), (292, 286, 320, 330)]
-    placed = [t['points'] for traces in left.values() for t in traces] + [t['points'] for t in social]
+    placed = [t['points'] for traces in left.values() for t in traces] + [t['points'] for t in creativity]
     for filler in grow_fillers(placed, outlines['left'], keep_out):
         points = filler['points']
         built = dict(points=points, kind='trace', pad='ring' if len(points) % 2 else 'dot')
         built['junction' if filler['junction'] else 'via'] = points[0]
-        left['reasoning' if points[0][1] < CHIP_TOP + 28 else 'interpretability'].append(built)
+        left['reasoning' if points[0][1] < CHIP_TOP + 28 else 'agentic'].append(built)
     regions = []
     for key, traces in left.items():
         regions.append((key, traces))
         regions.append((MIRROR_KEYS[key], [mirror_built(t) for t in traces]))
-    regions.append(('social', social))
+    regions.append(('creativity', creativity))
     problems = check_clearance(regions)
     lines = ['# Generated by scripts/research-circuits.py; edit the layout there and re-run.',
              '# Decorative circuit traces over the brain, separate from the paper links.',
              'regions:']
-    order = ['reasoning', 'creativity', 'interpretability', 'agentic', 'social']
+    order = ['reasoning', 'interpretability', 'social', 'creativity', 'agentic']
     for key, traces in sorted(regions, key=lambda r: order.index(r[0])):
         lines += [f'  - key: {key}', '    traces:']
         for built in traces:
