@@ -773,7 +773,7 @@ body {
 <div class="news">
     <h2><img src="{{ '/images/quill-pen-cropped.svg' | relative_url }}" style="width: 25px; vertical-align: bottom">Chronicle</h2>
     <div class="news-content">
-        <b>17th December 2026:</b> Our <a href="https://arxiv.org/abs/2606.08728">AI4Math survey</a>'s <a href="https://awesome-ai4math.github.io/">interactive map</a> is live!
+        <b>17th December 2026:</b> Our <a href="https://arxiv.org/abs/2606.08728">AI4Math survey</a>'s <a href="https://awesome-ai4math.github.io/">project page</a> and <a href="https://awesome-ai4math.github.io/map/">interactive map</a> are live!
         <br>
         <br>
         <b>13th November 2026:</b> SAE-StatSteer and Alikbachan have been accepted for publication in the <a href="https://2027.eacl.org/">Findings of the ACL: EACL 2027</a>. Alhamdulillah!
