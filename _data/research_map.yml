@@ -9,6 +9,12 @@
 heading: Explore my research
 intro: A conceptual map of the questions and methods that connect my work on human and machine cognition.
 
+# Where WebGL runs, the map is drawn as a 3D brain that readers can turn
+# (assets/js/research-cortex.js). Its hubs are placed for the five area keys
+# below (reasoning, creativity, social, interpretability, agentic), so a new
+# key needs a hub there too. Set to false to keep the 2D drawing everywhere.
+three_d: true
+
 areas:
   - key: reasoning
     label: Reasoning

@@ -77,7 +77,7 @@
     }
 
     drawing.addEventListener('pointermove', function(event) {
-      if (event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch' || map.classList.contains('is-3d')) return;
       var box = svg.getBoundingClientRect();
       // The chip's center, in the drawing's 640 x 400 units.
       var x = box.left + box.width * (320 / 640);

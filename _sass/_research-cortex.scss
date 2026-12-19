@@ -1,0 +1,277 @@
+/* ==========================================================================
+   THE RESEARCH MAP IN 3D (assets/js/research-cortex.js)
+   When WebGL runs, the 2D drawing gives way to a canvas (.cortex-stage) and
+   the map gains the class is-3d. The labels move to the sides of the brain,
+   with callouts drawn on the canvas; on narrow maps they sit on their hubs
+   (is-pinned, placed by the script). Printing always shows the 2D drawing.
+   ========================================================================== */
+
+.research-map { scroll-margin-top: 96px; }
+
+.research-map.is-3d {
+  position: relative;
+  container-type: inline-size;
+}
+
+.cortex-stage,
+.cortex-tools[hidden] {
+  display: none;
+}
+
+/* Pause and overhead-view buttons, level with the heading. */
+.cortex-tools {
+  position: absolute;
+  top: calc(1rem - 7px);
+  right: 0;
+  display: flex;
+  align-items: center;
+  color: var(--theme-muted, #6b6584);
+}
+
+.cortex-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 36px;
+  padding: 4px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.94em;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.cortex-tools button:hover {
+  background: var(--theme-accent-soft, #f0ebf8);
+  color: var(--theme-link, #6553a8);
+}
+
+.cortex-tools svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cortex-tools .cortex-icon-pause { stroke-width: 3; }
+.cortex-tools .is-paused .cortex-icon-pause,
+.cortex-tools button:not(.is-paused) .cortex-icon-play { display: none; }
+
+.research-map.is-3d .research-map__header h3 { padding-right: 84px; }
+
+@container (max-width: 495px) {
+  .cortex-tools button { width: 40px; }
+}
+
+/* The 2D map's liquid aura glows behind the brain as well, and moves while
+   the brain does. */
+.research-map.is-cortex-live .research-map__aura span { animation-play-state: running; }
+
+@media screen {
+  .research-map.is-3d .research-map__brain { display: none; }
+
+  .is-3d .research-map__drawing {
+    container-type: inline-size;
+    isolation: isolate;
+    overflow: visible;
+    margin-top: 0.75em;
+    margin-bottom: 1em;
+  }
+
+  .is-3d .cortex-stage {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.6;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .cortex-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* While the script loads, the stage and labels hold their places and the
+     brain fades in with its first frame. */
+  .cortex-canvas,
+  .cortex-chip { transition: opacity 0.8s ease; }
+
+  .is-cortex-pending .cortex-canvas,
+  .is-cortex-pending .cortex-chip { opacity: 0; }
+
+  /* Labels beside the brain; Social behavior sits below it. */
+  .is-3d .research-map__node[data-align] {
+    top: 9%;
+    left: auto;
+    font-size: clamp(12px, 2.2cqw, 15px);
+    transform: translateY(-50%);
+  }
+
+  .is-3d .research-map__node[data-align="end"] { left: 0; flex-direction: row-reverse; }
+  .is-3d .research-map__node[data-align="start"] { right: 0; }
+
+  .is-3d .research-map__node[data-map-control="interpretability"],
+  .is-3d .research-map__node[data-map-control="agentic"] { top: 78%; }
+
+  .is-3d .research-map__node[data-map-control="social"] {
+    top: 93.5%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  @container (min-width: 520px) {
+    /* Seen from above, the posterior hub reaches the foot of the drawing. */
+    .is-3d .research-map__node[data-map-control="social"] { top: 100%; }
+  }
+
+  @container (min-width: 520px) {
+    .is-3d .research-map__drawing { margin-bottom: 2em; }
+  }
+
+  @container (max-width: 525px) {
+    .is-3d .research-map__node[data-align] { font-size: clamp(12px, 3.6cqw, 15px); }
+  }
+
+  /* Narrow maps set each label on its hub. The script pins it there and keeps
+     it on the hub as the brain moves (is-pinned); until the script loads,
+     each label waits where its hub will be in the overhead view. These
+     places follow CAMERA and HUBS in research-cortex.js. */
+  @container (max-width: 520px) {
+    .is-3d .cortex-stage { aspect-ratio: 1.02; }
+
+    .is-cortex-pending .research-map__node[data-map-control] {
+      right: auto;
+      flex-direction: row;
+      gap: 0.25em;
+      min-height: 36px;
+      padding: 0.3em 0.45em;
+      font-size: 12px;
+      transform: translate(-50%, -50%);
+    }
+
+    .is-cortex-pending .research-map__node[data-map-control="reasoning"] { top: 27.42%; left: 31.85%; }
+    .is-cortex-pending .research-map__node[data-map-control="creativity"] { top: 29.08%; left: 68.87%; }
+    .is-cortex-pending .research-map__node[data-map-control="social"] { top: 93.57%; left: 50%; }
+    .is-cortex-pending .research-map__node[data-map-control="interpretability"] { top: 73.9%; left: 27.53%; }
+    .is-cortex-pending .research-map__node[data-map-control="agentic"] { top: 73.9%; left: 72.47%; }
+  }
+
+  .is-3d .research-map__node.is-pinned[data-map-control] {
+    top: 0;
+    right: auto;
+    left: 0;
+    flex-direction: row;
+    gap: 0.25em;
+    min-height: 36px;
+    padding: 0.3em 0.45em;
+    font-size: 12px;
+    transition: none;
+  }
+}
+
+/* The chip: quartz glass floating over the fissure between the hemispheres. */
+.cortex-chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.34em 0.9em 0.3em;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(238, 234, 251, 0.62));
+  -webkit-backdrop-filter: blur(3px) saturate(1.5);
+  backdrop-filter: blur(3px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(167, 168, 240, 0.7),
+    0 0 0 2px rgba(255, 255, 255, 0.35),
+    0 8px 20px -10px rgba(44, 34, 102, 0.55);
+  color: #3e3584;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.cortex-chip::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  border-radius: 9px;
+  background: linear-gradient(120deg, #74d2fa, #a7a8f0 30%, #ec8dff 60%, #ff9ad5 82%, #74d2fa);
+  opacity: 0.9;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+.cortex-chip b {
+  display: block;
+  font-weight: 400;
+}
+
+.cortex-chip i {
+  color: #4498c4;
+  font-size: 1.15em;
+  font-style: normal;
+}
+
+.cortex-chip small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  margin-top: 0.1em;
+  color: #6e65ce;
+  font-size: 6.6px;
+  letter-spacing: 0.3em;
+}
+
+.cortex-chip small::before,
+.cortex-chip small::after {
+  content: "";
+  width: 18px;
+  border-top: 0.6px solid #a7a8f0;
+}
+
+html[data-theme="dark"] .cortex-chip {
+  background: linear-gradient(180deg, rgba(54, 52, 86, 0.82), rgba(41, 41, 64, 0.62));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 0 0 1px rgba(110, 101, 206, 0.8),
+    0 10px 24px -10px rgba(0, 0, 0, 0.8),
+    0 0 26px -6px rgba(122, 77, 255, 0.55);
+  color: #f3f1ff;
+}
+
+html[data-theme="dark"] .cortex-chip i { color: #74d2fa; }
+html[data-theme="dark"] .cortex-chip small { color: #c2bed8; }
+
+/* The 3D map's own hint, after the shared one. */
+.research-map__hint-3d { display: none; }
+.research-map.is-3d .research-map__hint-3d { display: inline; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cortex-canvas,
+  .cortex-chip { transition: none; }
+}
+
+@media print {
+  .cortex-tools { display: none; }
+}

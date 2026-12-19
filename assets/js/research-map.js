@@ -8,6 +8,7 @@
     var announcement = root.querySelector('[data-map-announcement]');
     var selected = controls.length ? controls[0].getAttribute('data-map-control') : null;
     var active = null;
+    var cortex = null;
     var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
     if (!selected || !panels.length) { return; }
@@ -55,13 +56,14 @@
           controls.forEach(function (control) {
             if (control.getAttribute('data-map-control') === other) { control.classList.add('is-connected'); }
           });
-          if (changed && edge.getAttribute('data-kind') === 'shared') {
+          if (changed && !root.classList.contains('is-3d') && edge.getAttribute('data-kind') === 'shared') {
             // Restart only on a new view; no continuously looping motion.
             void edge.getBoundingClientRect();
             edge.classList.add('is-tracing');
           }
         }
       });
+      if (cortex) { cortex.show(key); }
     }
 
     controls.forEach(function (control) {
@@ -101,7 +103,7 @@
       var focusedControl = focused && focused.closest('[data-map-control]');
       // Preserve keyboard exploration or a focused PDF, not an unrelated mouse
       // preview merely because the previously clicked control retains focus.
-      if (root.contains(focused) && (!focusedControl || focusedControl.getAttribute('data-map-control') === active)) { return; }
+      if (root.contains(focused) && !focused.closest('.cortex-tools') && (!focusedControl || focusedControl.getAttribute('data-map-control') === active)) { return; }
       show(selected, false);
     });
     root.addEventListener('focusout', function (event) {
@@ -119,6 +121,47 @@
     root.classList.add('is-enhanced');
     active = selected;
     show(selected, false);
+    loadCortex(root, function (mount) {
+      // The brain previews an area on hover and selects it on a click.
+      cortex = mount(root, function (key, pin) {
+        if (pin) { selected = key; }
+        show(key || selected, pin);
+      });
+      return cortex;
+    });
+  }
+
+  // The 3D brain (assets/js/research-cortex.js) loads when the map comes near
+  // the screen. The map takes its 3D layout at once, so nothing jumps when the
+  // brain fades in; if the brain cannot start, the 2D drawing returns.
+  var cortexLoad = null;
+
+  function loadCortex(root, mount) {
+    var stage = root.querySelector('.cortex-stage[data-src]');
+    if (!stage || !window.WebGLRenderingContext || !('IntersectionObserver' in window)) { return; }
+    root.classList.add('is-3d', 'is-cortex-pending');
+    var start = function () {
+      if (!window.mountResearchCortex || !mount(window.mountResearchCortex)) {
+        root.classList.remove('is-3d', 'is-cortex-pending');
+      }
+    };
+    var near = new IntersectionObserver(function (entries) {
+      if (!entries[entries.length - 1].isIntersecting) { return; }
+      near.disconnect();
+      if (!cortexLoad) {
+        cortexLoad = [];
+        var script = document.createElement('script');
+        script.src = stage.getAttribute('data-src');
+        script.onload = script.onerror = function () {
+          var waiting = cortexLoad;
+          cortexLoad = true;
+          waiting.forEach(function (callback) { callback(); });
+        };
+        document.head.appendChild(script);
+      }
+      if (cortexLoad === true) { start(); } else { cortexLoad.push(start); }
+    }, { rootMargin: '400px 0px' });
+    near.observe(root);
   }
 
   function initialize() {

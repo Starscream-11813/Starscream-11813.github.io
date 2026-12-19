@@ -1,13 +1,26 @@
 {% assign research_map = site.data.research_map %}
 {% assign map_id = include.id | default: 'research-map' %}
-<section class="research-map" data-research-map aria-labelledby="{{ map_id }}-title">
+<section class="research-map" id="{{ map_id }}" data-research-map aria-labelledby="{{ map_id }}-title">
   <header class="research-map__header">
     <h3 id="{{ map_id }}-title">{{ research_map.heading }}</h3>
     <p>{{ research_map.intro }}</p>
   </header>
+  {% if research_map.three_d %}
+  {%- comment %}The 3D brain (assets/js/research-cortex.js, loaded by research-map.js when the map nears the screen) replaces the drawing below wherever WebGL runs.{% endcomment %}
+  <div class="cortex-tools" hidden>
+    <button type="button" data-cortex-motion aria-label="Pause animation" title="Pause animation"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="cortex-icon-pause" d="M9 6v12m6-12v12"/><path class="cortex-icon-play" d="M8 5.5v13l10-6.5Z"/></svg></button>
+    <button type="button" data-cortex-home aria-label="Return to the overhead view" title="Return to the overhead view"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.5 4v6h6M4 10a8.5 8.5 0 1 1 1.7 8"/></svg></button>
+  </div>
+  {% endif %}
   <div class="research-map__drawing">
     <div class="research-map__aura" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
     {% include research-brain.html map_id=map_id research_map=research_map %}
+    {% if research_map.three_d %}
+    <div class="cortex-stage" aria-hidden="true" data-src="{{ '/assets/js/research-cortex.js' | relative_url }}" data-links="{{ research_map.relationships | jsonify | escape }}">
+      <canvas class="cortex-canvas"></canvas>
+      <div class="cortex-chip"><b>HUMAN<i> &#215; </i>MACHINE</b><small>COGNITION</small></div>
+    </div>
+    {% endif %}
     <div class="research-map__controls" role="group" aria-label="Research areas">
       {% for area in research_map.areas %}
       {%- comment %}On phones the drawing zooms to the brain (x 160-480, y 3.2-339.2) and labels sit on their hubs.{% endcomment %}
@@ -16,7 +29,7 @@
     </div>
   </div>
   <div class="research-map__guide">
-    <span class="research-map__hint research-map__hint--pointer">Hover to explore; click to keep a view.</span><span class="research-map__hint research-map__hint--touch">Tap a region to explore.</span>
+    <span class="research-map__hint research-map__hint--pointer">Hover to explore; click to keep a view<span class="research-map__hint-3d">; drag to turn the brain</span>.</span><span class="research-map__hint research-map__hint--touch">Tap a region to explore<span class="research-map__hint-3d">; swipe to turn the brain</span>.</span>
     <span class="research-map__legend"><span><i aria-hidden="true"></i>Shared paper</span><span><i class="research-map__legend-dash" aria-hidden="true"></i>Conceptual link</span></span>
   </div>
   <div class="research-map__details">
